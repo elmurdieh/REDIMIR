@@ -1,0 +1,77 @@
+/* 1. Contenedor principal: Flexbox en columna y centrado horizontal */
+.panel-container{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    /* Centra horizontalmente los elementos hijos */
+    align-items: center; 
+    flex-direction: column; 
+    /* Previene el desbordamiento horizontal */
+    overflow-x: hidden; 
+}
+
+/* 2. Propiedades compartidas: Define el ancho y box-sizing para una alineación perfecta */
+.header-container,
+.boton-container,
+.tabla-container {
+    /* 🟢 Ancho uniforme para alineación perfecta */
+    width: 95%; 
+    /* 🟢 Crucial: Asegura que el borde/padding no cause desbordamiento */
+    box-sizing: border-box; 
+}
+
+/* 3. Contenedor de las tarjetas (Header) */
+.header-container{
+    height: auto; /* Ajusta la altura al contenido de las tarjetas */
+    display: flex;
+    gap: 2vh;
+    justify-content: center; /* Centra las tarjetas dentro de este contenedor */
+    padding-bottom: 2vh; /* Espacio para separar visualmente del siguiente elemento */
+}
+
+/* 4. Estilos de las tarjetas (Card) */
+.header-container .card {
+    height: auto; 
+    width: 30vh;
+    border: 0.25vh solid var(--verde);
+}
+
+.card-title{
+    text-align: center;
+    margin-top: 1vh;
+    font-size: 5vh;
+}
+
+.header-container .card-subtitle {
+    text-align: left;
+}
+
+/* 5. Contenedor del Botón de Actualizar */
+.boton-container{
+    /* width: 95%; lo obtiene de la regla compartida */
+    height: auto;
+    margin-bottom: 1vh; /* Pequeño espacio debajo del botón */
+}
+
+.btn-actualizar{
+    /* 🟢 Ocupa el 100% del ancho de .boton-container (95%) */
+    width: 100%; 
+    height: auto;
+}
+
+/* 6. Contenedor de la Tabla */
+.tabla-container{
+    /* width: 95%; lo obtiene de la regla compartida */
+    height: auto;
+    border: 0.25vh solid var(--verde);
+    border-radius: 0.25vh;
+    /* 🟢 Permite el scroll horizontal si la tabla es demasiado ancha */
+    overflow-x: auto;
+    margin-bottom: 2vh; /* Espacio al final de la tabla */
+}
+
+/* 7. Estilo de la Tabla (Bootstrap table) */
+.tabla-container .table {
+    width: 100%;
+    table-layout: auto; /* Permite que el contenido determine el ancho, o fixed si es necesario */
+}

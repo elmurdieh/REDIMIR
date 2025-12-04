@@ -14,7 +14,11 @@ from pathlib import Path
 import os
 import dj_database_url
 from dotenv import load_dotenv
+import psycopg2
 load_dotenv()
+
+print("DATABASE_URL =>", os.getenv("DATABASE_URL"))
+
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -26,13 +30,11 @@ STATIC_DIR = os.path.join(BASE_DIR, 'static')
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-v^idyw5vmo-y_(=w!5cczi#$j7)@0ff@47xc@-iejj$kbl3d=0'
-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
 LOCAL_IP = os.getenv('LOCAL_IP')
+SECRET_KEY = os.getenv('SECRET_KEY')
 
 ALLOWED_HOSTS = [LOCAL_IP]
 

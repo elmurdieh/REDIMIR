@@ -1,26 +1,22 @@
-
 function seleccionarCliente(clienteId, clienteNombre) {
-    let inputHidden = document.querySelector('input[name="idCliente"]');
-    if (!inputHidden) {
-        inputHidden = document.createElement('input');
-        inputHidden.type = 'hidden';
-        inputHidden.name = 'idCliente';
-        document.querySelector('form').appendChild(inputHidden);
+    const inputHidden = document.getElementById('inputClienteId');
+    if (inputHidden) {
+        inputHidden.value = clienteId;
     }
-    inputHidden.value = clienteId;
+    const contenedorVisual = document.getElementById('contenedorClienteVisual');
     
-    const contenedorCliente = document.querySelector('[data-bs-target="#clienteModal"]').parentElement;
-    contenedorCliente.innerHTML = `
-        <div class="d-flex align-items-center gap-2">
-            <input type="text" class="form-control form-control-custom" value="${clienteNombre}" disabled>
-            <button type="button" class="btn btn-enviar" data-bs-toggle="modal" data-bs-target="#clienteModal">
-                Cambiar
-            </button>
-        </div>
-    `;
-
+    if (contenedorVisual) {
+        contenedorVisual.innerHTML = `
+            <div class="d-flex align-items-center gap-2">
+                <input type="text" class="form-control form-control-custom" value="${clienteNombre}" disabled>
+                <button type="button" class="btn btn-enviar" data-bs-toggle="modal" data-bs-target="#clienteModal">
+                    Cambiar
+                </button>
+            </div>
+        `;
+    }
+    
     bootstrap.Modal.getInstance(document.getElementById('clienteModal')).hide();
-    
     actualizarUbicaciones(clienteId);
 }
 
@@ -43,9 +39,7 @@ function actualizarUbicaciones(clienteId) {
 
 let almacenarFotos = [];
 
-// Esperar que el DOM esté cargado
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("[Fotos] DOM cargado, inicializando eventos...");
   verificarFotos();
 
   const inputFile = document.getElementById("modalFileInput");
@@ -54,25 +48,18 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  // Listener: cuando se seleccionan nuevas fotos
   inputFile.addEventListener("change", (e) => {
-    console.log("[Fotos] Evento change detectado en input file.");
-    console.log("[Fotos] Estado antes de agregar:", almacenarFotos);
 
     const nuevasFotos = Array.from(e.target.files || []);
-    console.log("[Fotos] Nuevas fotos seleccionadas:", nuevasFotos.map(f => f.name));
 
-    almacenarFotos.push(...nuevasFotos); // acumula fotos
-    console.log("[Fotos] Estado después de agregar:", almacenarFotos);
+    almacenarFotos.push(...nuevasFotos);
 
-    e.target.value = ""; // limpiar input (permite reusar cámara)
-    verificarFotos(); // actualizar modal
+    e.target.value = "";
+    verificarFotos();
   });
 });
 
-// 🔹 Actualiza el modal dependiendo si hay fotos o no
 function verificarFotos() {
-  console.log("[Fotos] Ejecutando verificarFotos(). Cantidad actual:", almacenarFotos.length);
 
   const modalBody = document.getElementById("modalBody");
   const modalFooter = document.getElementById("modalFooter");
@@ -82,9 +69,7 @@ function verificarFotos() {
     return;
   }
 
-  // Si no hay fotos
   if (almacenarFotos.length === 0) {
-    console.log("[Fotos] No hay fotos, mostrando vista inicial.");
     modalBody.innerHTML = `
       <p class="modal-announcement">
         ¡Casi terminamos, solo debes agregar la evidencia de los residuos que estás recogiendo!
@@ -99,12 +84,7 @@ function verificarFotos() {
       <button type="submit" class="btn btn-secondary btn-modal-custom" data-bs-dismiss="modal">Terminar Registro</button>
     `;
   }
-
-  // Si hay fotos
   else {
-  console.log("[Fotos] Renderizando vista con fotos.");
-  
-  // ✅ TRANSFERIR FOTOS AL INPUT FILE
   const inputFile = document.getElementById("modalFileInput");
   const dataTransfer = new DataTransfer();
   almacenarFotos.forEach(file => {
@@ -147,13 +127,12 @@ function eliminarFoto(index) {
     console.log("[Fotos] Estado después de eliminar:", almacenarFotos.map(f => f.name));
     console.log("[Fotos] Cantidad restante:", almacenarFotos.length);
     
-    verificarFotos(); // Re-renderizar modal
+    verificarFotos();
   } else {
     console.error("[Fotos] Índice inválido para eliminar:", index);
   }
 }
 
-// 🔹 Abrir cámara o selector de archivos
 function abrirCamara() {
   console.log("[Fotos] abrirCamara() ejecutado, disparando input click.");
   const input = document.getElementById("modalFileInput");

@@ -18,7 +18,7 @@ def operador_required(view_func):
     return _wrapped_view
 
 @operador_required
-def operador_panel(request):
+def operador_formulario(request):
     operador_id = request.session.get("operador_id")
     operador_nombre = request.session.get("operador_nombre")
 
@@ -34,13 +34,24 @@ def operador_panel(request):
             'numero': ubicacion.numero
         })
 
-    return render(request, "operador_panel/operador_panel.html", {
+    return render(request, "operador_panel/operador_formulario.html", {
         'operador_id': operador_id,
         'operador_nombre': operador_nombre,
         'registros_info': registros_info,
         'clientes_info': clientes_info,
         'operadores_info': operadores_info,
         'ubicaciones_info': json.dumps(ubicaciones_info),
+    })
+@operador_required
+def operador_panel(request):
+    operador_id = request.session.get("operador_id")
+    operador_nombre = request.session.get("operador_nombre")
+
+    registros_info = Residuos.objects.all().select_related('idOperador', 'idCliente', 'idUbicacion').order_by('-id')
+    return render(request, "operador_panel/operador_panel.html", {
+        'operador_id': operador_id,
+        'operador_nombre': operador_nombre,
+        'registros_info':registros_info
     })
 
 def operador_logout(request):
@@ -83,11 +94,11 @@ def generar_registro(request):
                 ResiduosFoto.objects.create(residuo=residuo, foto=foto)
 
             messages.success(request, "Registro y fotos guardados correctamente.")
-            return redirect("operador_panel")
+            return redirect("operador_formulario")
 
         except Exception as e:
             messages.error(request, f"Error al guardar: {str(e)}")
-            return redirect("operador_panel")
+            return redirect("operador_formulario")
 
     # Si no es POST, redirigir al panel
-    return redirect("operador_panel")
+    return redirect("operador_formulario")
